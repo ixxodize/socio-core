@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SOCIO Playground · Analisis komentar</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>✳</i> SOCIO</strong> Playground <a href="https://github.com/ixxodize/socio-core">GitHub ↗</a></header>
+<main>
+<section id="intro">
+<small>ANALISIS KOMENTAR &nbsp; / &nbsp; ID</small>
+<h1>Apa yang ramai<br>dibahas audiens?</h1>
+<p>Temukan topik teratas, baca sentimen, dan cek pertanyaan yang masih menunggu jawaban.</p>
+<div class="actions"><button id="upload">↑ &nbsp; Pilih file CSV</button><button class="alt" id="demo">Coba data contoh →</button></div>
+<input type="file" hidden accept=".csv,.tsv,text/csv" id="file">
+<p class="note">Maks. 5 MB · 20.000 baris · File diproses di perangkat ini</p>
+</section>
+<p role="alert" id="error"></p>
+<section id="result" hidden>
+<div class="actions"><small id="source"></small><button id="reset" class="alt">Ganti data</button></div>
+<h2>Ringkasan audiens</h2>
+<div id="metrics"></div>
+<div class="grid"><article><h3>Sentimen</h3><div id="mood"></div></article><article><h3>Topik utama</h3><div id="topics"></div></article></div>
+<p id="info" class="note"></p>
+<h2>Telusuri komentar</h2>
+<div class="actions"><input type="search" id="search" placeholder="Cari komentar" aria-label="Cari komentar"><select id="tone" aria-label="Sentimen"></select><select id="topic" aria-label="Topik"></select><select id="reply" aria-label="Jenis komentar"><option>Semua komentar</option><option>Pertanyaan</option><option>Belum dibalas</option><option>Tidak diketahui</option><option>Dibalas</option></select><button id="save">Unduh CSV ↓</button></div>
+<p id="count" aria-live="polite"></p><div id="list"></div><button id="more" class="alt">Tampilkan lagi</button>
+</section>
+<details><summary>Format CSV dan cara membaca hasil</summary>
+<p><a href="contoh.csv" download>Unduh contoh CSV</a> · Gunakan UTF-8 dengan pemisah koma, titik koma, atau tab. Satu komentar per baris. Nama kolom teks bisa berupa komentar, text, comment, comments, pesan, message, comment_text atau comment text.</p>
+<p>Tambahkan kolom replied berisi ya atau tidak untuk status balasan. Jika kosong atau tidak dikenali, status tidak diketahui.</p>
+<p>Untuk riwayat lengkap, sertakan thread, id, role (team atau customer), dan at (waktu Unix milidetik). Keempat kolom ini mengutamakan urutan pesan dibanding replied. Satu thread untuk satu percakapan. Balasan tim menutup semua pesan sebelumnya, kecuali yang waktunya sama. Hapus balasan otomatis terlebih dahulu. Riwayat yang terpotong bisa membuat hasil keliru.</p>
+<p>Angka menghitung komentar audiens, bukan akun unik. Pertanyaan dikenali dari tanda tanya atau kata tanya. Satu topik per komentar, berdasarkan kecocokan pertama dari pendaftaran, pembayaran, pengambilan kit, lokasi & jadwal, lalu layanan. Kamus awal berfokus pada event lari.</p>
+<p>Sentimen memakai kata kunci. Netral berarti tidak ada sinyal yang dikenali. Campuran berarti ada sinyal positif dan negatif. Periksa kembali sarkasme dan bahasa gaul. Unduhan memuat teks komentar sesuai filter. Samarkan data pribadi sebelum berbagi.</p>
+</details>
+<footer>SOCIO Core &nbsp; / &nbsp; Tanpa akun, tanpa pelacakan</footer>
+</main><script type="module" src="app.js"></script></html>

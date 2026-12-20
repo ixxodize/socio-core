@@ -15,3 +15,14 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: node --test
       - run: node demo.js
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install playwright==1.51.0
+      - run: |
+          python3 -m http.server 8777 --bind 127.0.0.1 --directory docs &
+          python3 browser_check.py

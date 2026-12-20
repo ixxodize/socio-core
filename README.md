@@ -34,3 +34,15 @@ Use opaque identifiers. The result retains thread IDs, so keep it private. No me
 ## Contributing
 
 Use synthetic examples only. Run the tests and include a regression case with any fix. Useful next steps include a streaming adapter and explicit handling for manually closed threads. Please keep platform credentials and actual inbox exports out of issues and pull requests.
+
+## [Open SOCIO Playground](https://ixxodize.github.io/socio-core/)
+
+Try the Indonesian-language browser demo with synthetic running event comments, or import your own UTF-8 CSV (5 MB, 20,000 rows maximum). Use a text column named `komentar` or `text`. Add `replied` (yes/no) or the full event schema above. Full events take precedence. Without evidence, reply status stays unknown. Counts refer to individual audience comments. Reply filters apply to questions only.
+
+Sentiment, question and topic labels use simple Indonesian keyword rules for running events. Review results manually before reporting. The app processes files locally and has no analytics. Hosting providers can log page requests. Filtered CSV exports include comment text. Keep exports private.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and visit http://localhost:8000. Run all tests with `node --test`.
+
+### Share an implementation
+
+If you try the toolkit, open a GitHub issue titled “Use case” with the version, workflow, approximate volume, how you checked the results and any limitations. Optional public integration links help others reproduce your setup. Only share information you have permission to publish. Never attach real inbox data.
